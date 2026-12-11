@@ -1,0 +1,24 @@
+#include <iostream>
+#include <vector>
+#include <set>
+
+std::vector<int> findMissingNumbers(const std::vector<int>& nums, int N) {
+    std::set<int> numbers(nums.begin(), nums.end());
+    std::vector<int> result;
+    for (int i = 1; i <= N; i++) {
+        if (numbers.find(i) == numbers.end()) {
+            result.push_back(i);
+        }
+    }
+    return result;
+}
+
+int main() {
+    std::vector<int> nums = {1, 3, 5, 6};
+    std::vector<int> result = findMissingNumbers(nums, 6);
+    for (int num : result) {
+        std::cout << num << " ";
+    }
+    
+    return 0;
+}
